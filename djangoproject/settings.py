@@ -8,16 +8,16 @@ load_dotenv(BASE_DIR / '.env')
 
 
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 if not SECRET_KEY:
-    raise RuntimeError("La variable DJANGO_SECRET_KEY no está configurada")
+    raise RuntimeError("La variable SECRET_KEY no está configurada")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', 'false').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'false').lower() == 'true'
 
 ALLOWED_HOSTS = [host.strip() for host in os.environ.get(
-    'DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost'
+    'ALLOWED_HOSTS', '127.0.0.1,localhost'
 ).split(',') if host.strip()]
 
 # Application definition

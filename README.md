@@ -35,22 +35,19 @@ Crear `.venv` en cada equipo; no copiarlo entre Windows y Linux.
 
 ## Configuración
 
-Crear `.env` junto a `manage.py`; si ya existe, conservarlo. Generar una clave:
-
-```text
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-```
-
-Guardar lo siguiente en `.env`, reemplazando el valor de la clave por el resultado:
+El archivo `.env` se encuentra en la raíz del proyecto y contiene la configuración utilizada por la aplicación:
 
 ```dotenv
-DJANGO_SECRET_KEY='PEGAR_LA_CLAVE_GENERADA'
-DJANGO_DEBUG=false
-DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
-DB_ENGINE=sqlite
+DB_ENGINE=mysql
+DB_NAME=control_tareas
+DB_USER=control_tareas_app
+DB_PASSWORD='CONTRASEÑA_DEL_USUARIO'
+DB_HOST=localhost
+DB_PORT=3306
+SECRET_KEY='CLAVE_DEL_PROYECTO'
+DEBUG=false
+ALLOWED_HOSTS=127.0.0.1,localhost
 ```
-
-No subir `.env`, `.venv` ni `db.sqlite3` a Git.
 
 ## Levantar la web
 
@@ -63,7 +60,7 @@ python manage.py runserver 127.0.0.1:8000 --insecure
 ```
 
 `createsuperuser` crea las credenciales del administrador y de la API.
-`--insecure` permite cargar sus estilos con `DEBUG=false`; usarlo solo para desarrollo local.
+`--insecure` permite cargar los estilos con `DEBUG=false`.
 
 - Web: http://127.0.0.1:8000/
 - Administración: http://127.0.0.1:8000/admin/
@@ -92,7 +89,7 @@ python manage.py runserver 127.0.0.1:8000 --insecure
 
 No es necesario recrear el entorno ni el usuario. Ejecutar `migrate` cuando haya migraciones nuevas.
 
-## MySQL opcional
+## MySQL
 
 Con MySQL 8.4 instalado y activo, ejecutar una sola vez desde la raíz del proyecto:
 
@@ -102,18 +99,9 @@ mysql -u root -p -e "source 02_crear_usuario.sql"
 mysql -u root -p -e "source 03_permisos.sql"
 ```
 
-El segundo script devuelve la contraseña del usuario creado. Reemplazar `DB_ENGINE=sqlite` en `.env` y añadir los datos de conexión:
+Los scripts crean la base `control_tareas`, el usuario `control_tareas_app` y asignan sus permisos. La contraseña definida en `02_crear_usuario.sql` coincide con `DB_PASSWORD` del archivo `.env`.
 
-```dotenv
-DB_ENGINE=mysql
-DB_NAME=control_tareas
-DB_USER=control_tareas_app
-DB_PASSWORD='PEGAR_LA_CONTRASEÑA_DEL_USUARIO_SQL'
-DB_HOST=localhost
-DB_PORT=3306
-```
-
-Ejecutar `migrate` y `createsuperuser` en esa base. Cambiar de motor no copia los datos de SQLite.
+Después de ejecutar los scripts, ejecutar `migrate` y `createsuperuser` en esa base.
 El script `02_crear_usuario.sql` es específico de MySQL y no se ejecuta directamente en MariaDB.
 
 ## CRUD web
@@ -136,7 +124,7 @@ En el detalle de un proyecto, **Ver tareas** abre su listado. En el detalle de u
 Las colecciones admiten GET/POST; el detalle, GET/PUT/PATCH/DELETE.
 Eliminar un proyecto elimina sus tareas y actividades. Los usuarios autenticados comparten el acceso a los registros.
 
-## Pruebas
+## Verificación
 
 ```text
 python manage.py check
