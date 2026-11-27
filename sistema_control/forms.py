@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Proyecto, Tarea
+from .models import Actividad, Proyecto, Tarea
 
 
 class ProyectoForm(forms.ModelForm):
@@ -35,4 +35,17 @@ class TareaForm(forms.ModelForm):
             'estado': forms.Select(attrs={'class': 'control'}),
             'prioridad': forms.Select(attrs={'class': 'control'}),
             'fecha_limite': forms.DateInput(format='%Y-%m-%d', attrs={'class': 'control', 'type': 'date'}),
+        }
+
+
+class ActividadForm(forms.ModelForm):
+    class Meta:
+        model = Actividad
+        fields = ['tarea', 'descripcion']
+        labels = {'descripcion': 'Descripción'}
+        widgets = {
+            'tarea': forms.Select(attrs={'class': 'control'}),
+            'descripcion': forms.Textarea(attrs={
+                'class': 'control', 'rows': 4, 'placeholder': 'Describe el avance de la tarea',
+            }),
         }

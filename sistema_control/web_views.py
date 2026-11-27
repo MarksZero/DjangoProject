@@ -3,8 +3,8 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from .forms import ProyectoForm, TareaForm
-from .models import Proyecto, Tarea
+from .forms import ActividadForm, ProyectoForm, TareaForm
+from .models import Actividad, Proyecto, Tarea
 
 
 class ProyectoWebMixin(LoginRequiredMixin):
@@ -97,3 +97,65 @@ class TareaDeleteView(TareaWebMixin, DeleteView):
 
     def get_success_url(self):
         return reverse('proyecto-tareas', args=[self.object.proyecto_id])
+
+
+class ActividadWebMixin(LoginRequiredMixin):
+    model = Actividad
+    login_url = 'rest_framework:login'
+
+
+class ActividadListView(ActividadWebMixin, ListView):
+    paginate_by = 20
+
+    def get_queryset(self):
+        actividades = super().get_queryset().select_related('tarea')
+        self.tarea = None
+        if 'tarea_pk' in self.kwargs:
+            self.tarea = get_object_or_404(Tarea, pk=self.kwargs['tarea_pk'])
+            actividades = actividades.filter(tarea=self.tarea)
+        return actividades
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(tarea=self.tarea, **kwargs)
+
+
+class ActividadDetailView(ActividadWebMixin, DetailView):
+    queryset = Actividad.objects.select_related('tarea')
+
+
+class ActividadFormMixin(ActividadWebMixin):
+    form_class = ActividadForm
+    template_name = 'sistema_control/proyecto_form.html'
+
+    def get_success_url(self):
+        return reverse('actividad-detalle', args=[self.object.pk])
+
+    def get_context_data(self, **kwargs):
+        if self.object:
+            cancelar = reverse('actividad-detalle', args=[self.object.pk])
+        elif 'tarea_pk' in self.kwargs:
+            cancelar = reverse('tarea-actividades', args=[self.kwargs['tarea_pk']])
+        else:
+            cancelar = reverse('actividad-lista')
+        return super().get_context_data(cancelar=cancelar, **kwargs)
+
+
+class ActividadCreateView(ActividadFormMixin, CreateView):
+    extra_context = {'titulo': 'Crear actividad'}
+
+    def get_initial(self):
+        initial = super().get_initial()
+        if 'tarea_pk' in self.kwargs:
+            initial['tarea'] = get_object_or_404(Tarea, pk=self.kwargs['tarea_pk']).pk
+        return initial
+
+
+class ActividadUpdateView(ActividadFormMixin, UpdateView):
+    extra_context = {'titulo': 'Editar actividad'}
+
+
+class ActividadDeleteView(ActividadWebMixin, DeleteView):
+    http_method_names = ['get', 'post', 'head', 'options']
+
+    def get_success_url(self):
+        return reverse('tarea-actividades', args=[self.object.tarea_id])
