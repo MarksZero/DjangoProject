@@ -1,6 +1,6 @@
 # Sistema de Control de Tareas
 
-Proyecto Django con API REST para gestionar proyectos, tareas y actividades.
+Proyecto Django con CRUD web y API REST para gestionar proyectos, tareas y actividades.
 
 ## Requisitos
 
@@ -68,9 +68,9 @@ python manage.py runserver 127.0.0.1:8000 --insecure
 - Web: http://127.0.0.1:8000/
 - Administración: http://127.0.0.1:8000/admin/
 - API: http://127.0.0.1:8000/api/
-- Iniciar sesión: http://127.0.0.1:8000/api-auth/login/?next=/api/
+- Iniciar sesión: http://127.0.0.1:8000/api-auth/login/?next=/proyectos/
 
-La API requiere autenticación. Detener el servidor con Ctrl+C.
+La gestión web y la API requieren autenticación. Detener el servidor con Ctrl+C.
 
 Para volver a ejecutar, entrar a la carpeta del proyecto y activar el entorno:
 
@@ -115,6 +115,15 @@ DB_PORT=3306
 
 Ejecutar `migrate` y `createsuperuser` en esa base. Cambiar de motor no copia los datos de SQLite.
 El script `02_crear_usuario.sql` es específico de MySQL y no se ejecuta directamente en MariaDB.
+
+## CRUD web
+
+Iniciar sesión y abrir [Proyectos](http://127.0.0.1:8000/proyectos/), [Tareas](http://127.0.0.1:8000/tareas/) o [Actividades](http://127.0.0.1:8000/actividades/). Cada sección permite listar, crear, ver el detalle, editar y eliminar con confirmación.
+
+En el detalle de un proyecto, **Ver tareas** abre su listado. En el detalle de una tarea, **Ver actividades** abre el suyo. Si creas un registro desde uno de esos listados, el proyecto o la tarea queda preseleccionado.
+
+[Evidencias de la Evaluación 3](Evidencias.pdf).
+
 
 ## API
 
