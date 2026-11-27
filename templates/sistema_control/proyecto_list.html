@@ -1,0 +1,22 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Proyectos{% endblock %}
+{% block contenido %}
+<h1>Proyectos</h1>
+<p><a class="button" href="{% url 'proyecto-crear' %}">Crear proyecto</a></p>
+{% if object_list %}
+<ul class="project-list">
+    {% for proyecto in object_list %}
+    <li><a href="{% url 'proyecto-detalle' proyecto.pk %}">{{ proyecto.nombre }}</a></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Todavía no hay proyectos.</p>
+{% endif %}
+{% if is_paginated %}
+<nav class="pagination" aria-label="Páginas de proyectos">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

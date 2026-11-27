@@ -21,8 +21,11 @@
         <h1>{{ nombre_proyecto }}</h1>
         <p class="intro">{{ descripcion }}</p>
         <div class="actions">
-            <a class="button" href="/api/">Explorar la API</a>
-            <a class="button secondary" href="/api-auth/login/">Iniciar sesión</a>
+            <a class="button" href="{% url 'proyecto-lista' %}">Gestionar proyectos</a>
+            <a class="button secondary" href="/api/">Explorar la API</a>
+            {% if not user.is_authenticated %}
+                <a class="button secondary" href="{% url 'rest_framework:login' %}?next={% url 'proyecto-lista' %}">Iniciar sesión</a>
+            {% endif %}
         </div>
         <section aria-labelledby="funcionalidades">
             <div class="section-heading">
@@ -34,7 +37,7 @@
                 <li><span class="number">0{{ forloop.counter }}</span><span class="feature-title">{{ funcionalidad }}</span></li>
                 {% endfor %}
             </ul>
-            <p class="note">La API permite consultar, crear, editar y eliminar registros. Inicia sesión para acceder a los datos.</p>
+            <p class="note">La API permite consultar, crear, editar y eliminar registros.{% if not user.is_authenticated %} Inicia sesión para acceder a los datos.{% endif %}</p>
         </section>
     </main>
     <footer><div class="shell">Sistema de Control de Tareas · Proyecto Backend</div></footer>

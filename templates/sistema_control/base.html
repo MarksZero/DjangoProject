@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}{% endblock %} · Control de tareas</title>
+    <style>{% include "sistema_control.css" %}
+        .gestion h1 { font-size: clamp(2rem, 5vw, 3.25rem); overflow-wrap: anywhere; }
+        .gestion dl { max-width: 65ch; overflow-wrap: anywhere; }
+        .gestion dd { margin: 0 0 1rem; }
+        .gestion dt { font-weight: 650; }
+        .gestion form { max-width: 36rem; }
+        .gestion form div { margin-bottom: 1rem; }
+        .gestion label { display: block; font-weight: 650; }
+        .control { width: 100%; padding: .65rem; color: var(--ink); background: white; border: 1px solid #778b82; border-radius: 6px; font: inherit; }
+        .control:focus-visible, button:focus-visible { outline: 3px solid #ba6a17; outline-offset: 3px; }
+        .errorlist { color: #8c2924; }
+        button.button { font: inherit; font-weight: 650; cursor: pointer; }
+        button.danger { background: #8c2924; border-color: #8c2924; }
+        button.danger:hover { background: #6d201c; }
+        .project-list { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+        .project-list li { padding: .8rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+        .pagination { margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <a class="brand" href="{% url 'inicio' %}">Control de tareas</a>
+            <nav aria-label="Navegación principal"><a href="{% url 'proyecto-lista' %}">Proyectos</a></nav>
+        </div>
+    </header>
+    <main class="shell gestion">{% block contenido %}{% endblock %}</main>
+</body>
+</html>
