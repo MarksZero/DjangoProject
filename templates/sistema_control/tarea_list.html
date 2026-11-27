@@ -1,0 +1,20 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Tareas{% endblock %}
+{% block contenido %}
+{% if proyecto %}
+<p><a href="{% url 'proyecto-detalle' proyecto.pk %}">{{ proyecto.nombre }}</a></p>
+<h1>Tareas del proyecto</h1>
+<p><a class="button" href="{% url 'proyecto-tarea-crear' proyecto.pk %}">Crear tarea</a></p>
+{% else %}
+<h1>Tareas</h1>
+<p><a class="button" href="{% url 'tarea-crear' %}">Crear tarea</a></p>
+{% endif %}
+<ul class="project-list">
+    {% for tarea in object_list %}
+    <li><a href="{% url 'tarea-detalle' tarea.pk %}">{{ tarea.titulo }}</a> · {{ tarea.get_estado_display }}{% if not proyecto %} · {{ tarea.proyecto.nombre }}{% endif %}</li>
+    {% empty %}
+    <li>Todavía no hay tareas.</li>
+    {% endfor %}
+</ul>
+{% include "sistema_control/paginacion.html" %}
+{% endblock %}

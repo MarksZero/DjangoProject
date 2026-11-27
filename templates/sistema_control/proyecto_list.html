@@ -1,0 +1,16 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Proyectos{% endblock %}
+{% block contenido %}
+<h1>Proyectos</h1>
+<p><a class="button" href="{% url 'proyecto-crear' %}">Crear proyecto</a></p>
+{% if object_list %}
+<ul class="project-list">
+    {% for proyecto in object_list %}
+    <li><a href="{% url 'proyecto-detalle' proyecto.pk %}">{{ proyecto.nombre }}</a></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Todavía no hay proyectos.</p>
+{% endif %}
+{% include "sistema_control/paginacion.html" %}
+{% endblock %}

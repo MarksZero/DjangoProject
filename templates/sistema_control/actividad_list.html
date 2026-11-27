@@ -1,0 +1,20 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Actividades{% endblock %}
+{% block contenido %}
+{% if tarea %}
+<p><a href="{% url 'tarea-detalle' tarea.pk %}">{{ tarea.titulo }}</a></p>
+<h1>Actividades de la tarea</h1>
+<p><a class="button" href="{% url 'tarea-actividad-crear' tarea.pk %}">Crear actividad</a></p>
+{% else %}
+<h1>Actividades</h1>
+<p><a class="button" href="{% url 'actividad-crear' %}">Crear actividad</a></p>
+{% endif %}
+<ul class="project-list">
+    {% for actividad in object_list %}
+    <li><a href="{% url 'actividad-detalle' actividad.pk %}">{{ actividad }}</a> · {{ actividad.fecha|date:"d/m/Y H:i" }}{% if not tarea %} · {{ actividad.tarea.titulo }}{% endif %}</li>
+    {% empty %}
+    <li>Todavía no hay actividades.</li>
+    {% endfor %}
+</ul>
+{% include "sistema_control/paginacion.html" %}
+{% endblock %}

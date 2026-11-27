@@ -1,0 +1,14 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Actividad{% endblock %}
+{% block contenido %}
+<p><a href="{% url 'tarea-actividades' object.tarea_id %}">Actividades de {{ object.tarea.titulo }}</a></p>
+<h1>Actividad</h1>
+<dl>
+    <dt>Descripción</dt><dd>{{ object.descripcion|linebreaksbr }}</dd>
+    <dt>Fecha de registro</dt><dd>{{ object.fecha|date:"d/m/Y H:i" }}</dd>
+</dl>
+<div class="actions">
+    <a class="button" href="{% url 'actividad-editar' object.pk %}">Editar actividad</a>
+    <a class="button secondary" href="{% url 'actividad-eliminar' object.pk %}">Eliminar actividad</a>
+</div>
+{% endblock %}

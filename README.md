@@ -1,6 +1,6 @@
 # Sistema de Control de Tareas
 
-Proyecto Django con API REST para gestionar proyectos, tareas y actividades.
+Proyecto Django con CRUD web y API REST para gestionar proyectos, tareas y actividades.
 
 ## Requisitos
 
@@ -35,20 +35,22 @@ Crear `.venv` en cada equipo; no copiarlo entre Windows y Linux.
 
 ## Configuración
 
-El proyecto utiliza un archivo `.env` junto a `manage.py` para desacoplar la configuración sensible de `settings.py`.
+Crear `.env` junto a `manage.py`; si ya existe, conservarlo. Generar una clave:
 
-La estructura de configuración utilizada es:
+```text
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Guardar lo siguiente en `.env`, reemplazando el valor de la clave por el resultado:
 
 ```dotenv
-DJANGO_SECRET_KEY='CLAVE_DEL_PROYECTO'
+DJANGO_SECRET_KEY='PEGAR_LA_CLAVE_GENERADA'
 DJANGO_DEBUG=false
 DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 DB_ENGINE=sqlite
 ```
 
-Para esta evaluación, el archivo `.env` forma parte de la entrega y se encuentra incluido en el repositorio según las instrucciones proporcionadas.
-
-No subir `.venv` ni `db.sqlite3` a Git.
+No subir `.env`, `.venv` ni `db.sqlite3` a Git.
 
 ## Levantar la web
 
@@ -66,9 +68,9 @@ python manage.py runserver 127.0.0.1:8000 --insecure
 - Web: http://127.0.0.1:8000/
 - Administración: http://127.0.0.1:8000/admin/
 - API: http://127.0.0.1:8000/api/
-- Iniciar sesión: http://127.0.0.1:8000/api-auth/login/?next=/api/
+- Iniciar sesión: http://127.0.0.1:8000/api-auth/login/?next=/proyectos/
 
-La API requiere autenticación. Detener el servidor con Ctrl+C.
+La gestión web y la API requieren autenticación. Detener el servidor con Ctrl+C.
 
 Para volver a ejecutar, entrar a la carpeta del proyecto y activar el entorno:
 
@@ -90,9 +92,7 @@ python manage.py runserver 127.0.0.1:8000 --insecure
 
 No es necesario recrear el entorno ni el usuario. Ejecutar `migrate` cuando haya migraciones nuevas.
 
-## Configuración MySQL
-
-El proyecto incluye los scripts SQL solicitados para crear la base de datos, el usuario de aplicación y sus permisos.
+## MySQL opcional
 
 Con MySQL 8.4 instalado y activo, ejecutar una sola vez desde la raíz del proyecto:
 
@@ -102,7 +102,7 @@ mysql -u root -p -e "source 02_crear_usuario.sql"
 mysql -u root -p -e "source 03_permisos.sql"
 ```
 
-El segundo script devuelve la contraseña del usuario creado. Para utilizar MySQL, reemplazar `DB_ENGINE=sqlite` en `.env` y añadir los datos de conexión:
+El segundo script devuelve la contraseña del usuario creado. Reemplazar `DB_ENGINE=sqlite` en `.env` y añadir los datos de conexión:
 
 ```dotenv
 DB_ENGINE=mysql
@@ -115,6 +115,15 @@ DB_PORT=3306
 
 Ejecutar `migrate` y `createsuperuser` en esa base. Cambiar de motor no copia los datos de SQLite.
 El script `02_crear_usuario.sql` es específico de MySQL y no se ejecuta directamente en MariaDB.
+
+## CRUD web
+
+Iniciar sesión y abrir [Proyectos](http://127.0.0.1:8000/proyectos/), [Tareas](http://127.0.0.1:8000/tareas/) o [Actividades](http://127.0.0.1:8000/actividades/). Cada sección permite listar, crear, ver el detalle, editar y eliminar con confirmación.
+
+En el detalle de un proyecto, **Ver tareas** abre su listado. En el detalle de una tarea, **Ver actividades** abre el suyo. Si creas un registro desde uno de esos listados, el proyecto o la tarea queda preseleccionado.
+
+[Evidencias de la Evaluación 3](Evidencias.pdf).
+
 
 ## API
 
