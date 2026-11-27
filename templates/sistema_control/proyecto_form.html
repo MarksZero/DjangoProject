@@ -7,7 +7,9 @@
     {{ form.as_div }}
     <div class="actions">
         <button class="button" type="submit">Guardar</button>
-        {% if object %}
+        {% if cancelar %}
+        <a class="button secondary" href="{{ cancelar }}">Cancelar</a>
+        {% elif object %}
         <a class="button secondary" href="{% url 'proyecto-detalle' object.pk %}">Cancelar</a>
         {% else %}
         <a class="button secondary" href="{% url 'proyecto-lista' %}">Cancelar</a>

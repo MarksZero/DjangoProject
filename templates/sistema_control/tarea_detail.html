@@ -1,0 +1,17 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}{{ object.titulo }}{% endblock %}
+{% block contenido %}
+<p><a href="{% url 'proyecto-tareas' object.proyecto_id %}">Tareas de {{ object.proyecto.nombre }}</a></p>
+<h1>{{ object.titulo }}</h1>
+<dl>
+    <dt>Descripción</dt><dd>{{ object.descripcion|default:"Sin descripción"|linebreaksbr }}</dd>
+    <dt>Estado</dt><dd>{{ object.get_estado_display }}</dd>
+    <dt>Prioridad</dt><dd>{{ object.get_prioridad_display }}</dd>
+    <dt>Fecha de creación</dt><dd>{{ object.fecha_creacion|date:"d/m/Y H:i" }}</dd>
+    <dt>Fecha límite</dt><dd>{{ object.fecha_limite|date:"d/m/Y"|default:"Sin fecha límite" }}</dd>
+</dl>
+<div class="actions">
+    <a class="button" href="{% url 'tarea-editar' object.pk %}">Editar tarea</a>
+    <a class="button secondary" href="{% url 'tarea-eliminar' object.pk %}">Eliminar tarea</a>
+</div>
+{% endblock %}

@@ -8,6 +8,7 @@
     <dt>Fecha de término</dt><dd>{{ object.fecha_fin|date:"d/m/Y"|default:"Sin fecha de término" }}</dd>
 </dl>
 <div class="actions">
+    <a class="button secondary" href="{% url 'proyecto-tareas' object.pk %}">Ver tareas</a>
     <a class="button" href="{% url 'proyecto-editar' object.pk %}">Editar proyecto</a>
     <a class="button secondary" href="{% url 'proyecto-eliminar' object.pk %}">Eliminar proyecto</a>
 </div>

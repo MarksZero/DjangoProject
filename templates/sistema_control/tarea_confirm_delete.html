@@ -1,0 +1,13 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Eliminar tarea{% endblock %}
+{% block contenido %}
+<h1>Eliminar tarea</h1>
+<p>Se eliminará <strong>{{ object.titulo }}</strong> junto con sus actividades.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button class="button danger" type="submit">Confirmar eliminación</button>
+        <a class="button secondary" href="{% url 'tarea-detalle' object.pk %}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

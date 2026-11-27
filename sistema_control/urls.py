@@ -14,6 +14,13 @@ urlpatterns = [
     path('proyectos/<int:pk>/', web_views.ProyectoDetailView.as_view(), name='proyecto-detalle'),
     path('proyectos/<int:pk>/editar/', web_views.ProyectoUpdateView.as_view(), name='proyecto-editar'),
     path('proyectos/<int:pk>/eliminar/', web_views.ProyectoDeleteView.as_view(), name='proyecto-eliminar'),
+    path('tareas/', web_views.TareaListView.as_view(), name='tarea-lista'),
+    path('tareas/nueva/', web_views.TareaCreateView.as_view(), name='tarea-crear'),
+    path('tareas/<int:pk>/', web_views.TareaDetailView.as_view(), name='tarea-detalle'),
+    path('tareas/<int:pk>/editar/', web_views.TareaUpdateView.as_view(), name='tarea-editar'),
+    path('tareas/<int:pk>/eliminar/', web_views.TareaDeleteView.as_view(), name='tarea-eliminar'),
+    path('proyectos/<int:proyecto_pk>/tareas/', web_views.TareaListView.as_view(), name='proyecto-tareas'),
+    path('proyectos/<int:proyecto_pk>/tareas/nueva/', web_views.TareaCreateView.as_view(), name='proyecto-tarea-crear'),
     path('api/', include(router.urls)),
     path('api-auth/', include('rest_framework.urls')),
 ]

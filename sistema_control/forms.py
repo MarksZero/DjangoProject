@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Proyecto
+from .models import Proyecto, Tarea
 
 
 class ProyectoForm(forms.ModelForm):
@@ -21,3 +21,18 @@ class ProyectoForm(forms.ModelForm):
         if inicio and fin and fin < inicio:
             self.add_error('fecha_fin', 'La fecha de término debe ser igual o posterior al inicio.')
         return datos
+
+
+class TareaForm(forms.ModelForm):
+    class Meta:
+        model = Tarea
+        fields = ['proyecto', 'titulo', 'descripcion', 'estado', 'prioridad', 'fecha_limite']
+        labels = {'titulo': 'Título', 'descripcion': 'Descripción', 'fecha_limite': 'Fecha límite'}
+        widgets = {
+            'proyecto': forms.Select(attrs={'class': 'control'}),
+            'titulo': forms.TextInput(attrs={'class': 'control', 'placeholder': 'Título de la tarea'}),
+            'descripcion': forms.Textarea(attrs={'class': 'control', 'rows': 4}),
+            'estado': forms.Select(attrs={'class': 'control'}),
+            'prioridad': forms.Select(attrs={'class': 'control'}),
+            'fecha_limite': forms.DateInput(format='%Y-%m-%d', attrs={'class': 'control', 'type': 'date'}),
+        }
