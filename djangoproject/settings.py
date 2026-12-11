@@ -113,6 +113,16 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
 
+# API documentation
+SWAGGER_SETTINGS = {
+    'USE_SESSION_AUTH': True,
+    'LOGIN_URL': 'login',
+    'LOGOUT_URL': 'logout',
+    'VALIDATOR_URL': None,
+    'PERSIST_AUTH': False,
+}
+
+
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 

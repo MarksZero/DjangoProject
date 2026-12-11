@@ -18,6 +18,8 @@
                 {% if request.user.is_staff %}<a href="/admin/">Administración</a>{% endif %}
                 {% if perms.auth.view_group %}<a href="{% url 'grupo-lista' %}">Grupos</a>{% endif %}
                 {% if request.user.is_authenticated %}
+                    <a href="{% url 'swagger' %}">Swagger</a>
+                    <a href="{% url 'redoc' %}">ReDoc</a>
                     <form class="session-form" action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
                         <button class="button secondary" type="submit">Cerrar sesión</button>
