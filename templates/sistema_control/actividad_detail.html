@@ -8,7 +8,7 @@
     <dt>Fecha de registro</dt><dd>{{ object.fecha|date:"d/m/Y H:i" }}</dd>
 </dl>
 <div class="actions">
-    <a class="button" href="{% url 'actividad-editar' object.pk %}">Editar actividad</a>
-    <a class="button secondary" href="{% url 'actividad-eliminar' object.pk %}">Eliminar actividad</a>
+    {% if perms.sistema_control.change_actividad %}<a class="button" href="{% url 'actividad-editar' object.pk %}">Editar actividad</a>{% endif %}
+    {% if perms.sistema_control.delete_actividad %}<a class="button secondary" href="{% url 'actividad-eliminar' object.pk %}">Eliminar actividad</a>{% endif %}
 </div>
 {% endblock %}

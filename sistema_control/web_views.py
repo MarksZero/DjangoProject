@@ -1,51 +1,61 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import get_object_or_404
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from .forms import ActividadForm, ProyectoForm, TareaForm
 from .models import Actividad, Proyecto, Tarea
 
 
-class ProyectoWebMixin(LoginRequiredMixin):
+class ProyectoWebMixin(LoginRequiredMixin, PermissionRequiredMixin):
     model = Proyecto
     login_url = 'login'
 
 
 class ProyectoListView(ProyectoWebMixin, ListView):
+    permission_required = 'sistema_control.view_proyecto'
     paginate_by = 20
 
 
 class ProyectoDetailView(ProyectoWebMixin, DetailView):
-    pass
+    permission_required = 'sistema_control.view_proyecto'
 
 
 class ProyectoFormMixin(ProyectoWebMixin):
     form_class = ProyectoForm
 
     def get_success_url(self):
-        return reverse('proyecto-detalle', args=[self.object.pk])
+        if self.request.user.has_perm('sistema_control.view_proyecto'):
+            return reverse('proyecto-detalle', args=[self.object.pk])
+        return reverse('inicio')
 
 
 class ProyectoCreateView(ProyectoFormMixin, CreateView):
+    permission_required = 'sistema_control.add_proyecto'
     extra_context = {'titulo': 'Crear proyecto'}
 
 
 class ProyectoUpdateView(ProyectoFormMixin, UpdateView):
+    permission_required = 'sistema_control.change_proyecto'
     extra_context = {'titulo': 'Editar proyecto'}
 
 
 class ProyectoDeleteView(ProyectoWebMixin, DeleteView):
-    success_url = reverse_lazy('proyecto-lista')
+    permission_required = 'sistema_control.delete_proyecto'
+    def get_success_url(self):
+        if self.request.user.has_perm('sistema_control.view_proyecto'):
+            return reverse('proyecto-lista')
+        return reverse('inicio')
     http_method_names = ['get', 'post', 'head', 'options']
 
 
-class TareaWebMixin(LoginRequiredMixin):
+class TareaWebMixin(LoginRequiredMixin, PermissionRequiredMixin):
     model = Tarea
     login_url = 'login'
 
 
 class TareaListView(TareaWebMixin, ListView):
+    permission_required = 'sistema_control.view_tarea'
     paginate_by = 20
 
     def get_queryset(self):
@@ -61,6 +71,7 @@ class TareaListView(TareaWebMixin, ListView):
 
 
 class TareaDetailView(TareaWebMixin, DetailView):
+    permission_required = 'sistema_control.view_tarea'
     queryset = Tarea.objects.select_related('proyecto')
 
 
@@ -69,7 +80,9 @@ class TareaFormMixin(TareaWebMixin):
     template_name = 'sistema_control/proyecto_form.html'
 
     def get_success_url(self):
-        return reverse('tarea-detalle', args=[self.object.pk])
+        if self.request.user.has_perm('sistema_control.view_tarea'):
+            return reverse('tarea-detalle', args=[self.object.pk])
+        return reverse('inicio')
 
     def get_context_data(self, **kwargs):
         cancelar = reverse('tarea-detalle', args=[self.object.pk]) if self.object else reverse('tarea-lista')
@@ -79,6 +92,7 @@ class TareaFormMixin(TareaWebMixin):
 
 
 class TareaCreateView(TareaFormMixin, CreateView):
+    permission_required = 'sistema_control.add_tarea'
     extra_context = {'titulo': 'Crear tarea'}
 
     def get_initial(self):
@@ -89,22 +103,27 @@ class TareaCreateView(TareaFormMixin, CreateView):
 
 
 class TareaUpdateView(TareaFormMixin, UpdateView):
+    permission_required = 'sistema_control.change_tarea'
     extra_context = {'titulo': 'Editar tarea'}
 
 
 class TareaDeleteView(TareaWebMixin, DeleteView):
+    permission_required = 'sistema_control.delete_tarea'
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_success_url(self):
-        return reverse('proyecto-tareas', args=[self.object.proyecto_id])
+        if self.request.user.has_perm('sistema_control.view_tarea'):
+            return reverse('proyecto-tareas', args=[self.object.proyecto_id])
+        return reverse('inicio')
 
 
-class ActividadWebMixin(LoginRequiredMixin):
+class ActividadWebMixin(LoginRequiredMixin, PermissionRequiredMixin):
     model = Actividad
     login_url = 'login'
 
 
 class ActividadListView(ActividadWebMixin, ListView):
+    permission_required = 'sistema_control.view_actividad'
     paginate_by = 20
 
     def get_queryset(self):
@@ -120,6 +139,7 @@ class ActividadListView(ActividadWebMixin, ListView):
 
 
 class ActividadDetailView(ActividadWebMixin, DetailView):
+    permission_required = 'sistema_control.view_actividad'
     queryset = Actividad.objects.select_related('tarea')
 
 
@@ -128,7 +148,9 @@ class ActividadFormMixin(ActividadWebMixin):
     template_name = 'sistema_control/proyecto_form.html'
 
     def get_success_url(self):
-        return reverse('actividad-detalle', args=[self.object.pk])
+        if self.request.user.has_perm('sistema_control.view_actividad'):
+            return reverse('actividad-detalle', args=[self.object.pk])
+        return reverse('inicio')
 
     def get_context_data(self, **kwargs):
         if self.object:
@@ -141,6 +163,7 @@ class ActividadFormMixin(ActividadWebMixin):
 
 
 class ActividadCreateView(ActividadFormMixin, CreateView):
+    permission_required = 'sistema_control.add_actividad'
     extra_context = {'titulo': 'Crear actividad'}
 
     def get_initial(self):
@@ -151,11 +174,15 @@ class ActividadCreateView(ActividadFormMixin, CreateView):
 
 
 class ActividadUpdateView(ActividadFormMixin, UpdateView):
+    permission_required = 'sistema_control.change_actividad'
     extra_context = {'titulo': 'Editar actividad'}
 
 
 class ActividadDeleteView(ActividadWebMixin, DeleteView):
+    permission_required = 'sistema_control.delete_actividad'
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_success_url(self):
-        return reverse('tarea-actividades', args=[self.object.tarea_id])
+        if self.request.user.has_perm('sistema_control.view_actividad'):
+            return reverse('tarea-actividades', args=[self.object.tarea_id])
+        return reverse('inicio')

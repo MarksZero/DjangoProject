@@ -2,12 +2,12 @@
 {% block titulo %}Actividades{% endblock %}
 {% block contenido %}
 {% if tarea %}
-<p><a href="{% url 'tarea-detalle' tarea.pk %}">{{ tarea.titulo }}</a></p>
+<p>{% if perms.sistema_control.view_tarea %}<a href="{% url 'tarea-detalle' tarea.pk %}">{{ tarea.titulo }}</a>{% else %}{{ tarea.titulo }}{% endif %}</p>
 <h1>Actividades de la tarea</h1>
-<p><a class="button" href="{% url 'tarea-actividad-crear' tarea.pk %}">Crear actividad</a></p>
+{% if perms.sistema_control.add_actividad %}<p><a class="button" href="{% url 'tarea-actividad-crear' tarea.pk %}">Crear actividad</a></p>{% endif %}
 {% else %}
 <h1>Actividades</h1>
-<p><a class="button" href="{% url 'actividad-crear' %}">Crear actividad</a></p>
+{% if perms.sistema_control.add_actividad %}<p><a class="button" href="{% url 'actividad-crear' %}">Crear actividad</a></p>{% endif %}
 {% endif %}
 <ul class="project-list">
     {% for actividad in object_list %}

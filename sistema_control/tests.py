@@ -5,6 +5,7 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.db import IntegrityError, transaction
 from django.test import LiveServerTestCase, TestCase, override_settings
 from rest_framework.test import APITestCase, APIClient
@@ -16,6 +17,7 @@ class ApiTests(APITestCase):
     @classmethod
     def setUpTestData(cls):
         cls.usuario = get_user_model().objects.create_user('revisor', password='Prueba-local-827!')
+        cls.usuario.user_permissions.set(Permission.objects.filter(content_type__app_label='sistema_control'))
 
     def setUp(self):
         self.client.force_authenticate(self.usuario)
@@ -111,7 +113,8 @@ class ServidorCrudTests(LiveServerTestCase):
 
     def test_crud_http_real(self):
         # Servidor local real sobre una base de pruebas aislada.
-        get_user_model().objects.create_user('http_revisor', password='Prueba-http-827!')
+        usuario = get_user_model().objects.create_user('http_revisor', password='Prueba-http-827!')
+        usuario.user_permissions.set(Permission.objects.filter(content_type__app_label='sistema_control'))
         token = base64.b64encode(b'http_revisor:Prueba-http-827!').decode()
 
         # Evita que un proxy del sistema intercepte las peticiones a localhost.

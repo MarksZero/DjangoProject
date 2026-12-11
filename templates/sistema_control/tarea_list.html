@@ -2,12 +2,12 @@
 {% block titulo %}Tareas{% endblock %}
 {% block contenido %}
 {% if proyecto %}
-<p><a href="{% url 'proyecto-detalle' proyecto.pk %}">{{ proyecto.nombre }}</a></p>
+<p>{% if perms.sistema_control.view_proyecto %}<a href="{% url 'proyecto-detalle' proyecto.pk %}">{{ proyecto.nombre }}</a>{% else %}{{ proyecto.nombre }}{% endif %}</p>
 <h1>Tareas del proyecto</h1>
-<p><a class="button" href="{% url 'proyecto-tarea-crear' proyecto.pk %}">Crear tarea</a></p>
+{% if perms.sistema_control.add_tarea %}<p><a class="button" href="{% url 'proyecto-tarea-crear' proyecto.pk %}">Crear tarea</a></p>{% endif %}
 {% else %}
 <h1>Tareas</h1>
-<p><a class="button" href="{% url 'tarea-crear' %}">Crear tarea</a></p>
+{% if perms.sistema_control.add_tarea %}<p><a class="button" href="{% url 'tarea-crear' %}">Crear tarea</a></p>{% endif %}
 {% endif %}
 <ul class="project-list">
     {% for tarea in object_list %}

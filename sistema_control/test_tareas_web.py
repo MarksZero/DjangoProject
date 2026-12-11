@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 
@@ -13,8 +14,10 @@ class TareaWebTests(TestCase):
         lista = reverse('proyecto-tareas', args=[proyecto.pk])
         crear = reverse('proyecto-tarea-crear', args=[proyecto.pk])
 
-        self.assertRedirects(self.client.get(lista), f'/api-auth/login/?next={lista}')
-        self.client.force_login(get_user_model().objects.create_user('revisor_tareas'))
+        self.assertRedirects(self.client.get(lista), f'/login/?next={lista}')
+        usuario = get_user_model().objects.create_user('revisor_tareas')
+        usuario.user_permissions.set(Permission.objects.filter(content_type__app_label='sistema_control'))
+        self.client.force_login(usuario)
         self.assertContains(self.client.get(reverse('proyecto-detalle', args=[proyecto.pk])), lista)
         self.assertNotContains(self.client.get(lista), 'Tarea de otro proyecto')
         self.assertEqual(self.client.get(crear).context['form'].initial['proyecto'], proyecto.pk)

@@ -14,4 +14,5 @@ urlpatterns = [
 ]
 
 
+handler403 = 'sistema_control.views.error_403'
 handler404 = 'sistema_control.views.error_404'

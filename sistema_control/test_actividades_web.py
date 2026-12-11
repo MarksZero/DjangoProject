@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -14,9 +15,11 @@ class ActividadWebTests(TestCase):
         lista = reverse('tarea-actividades', args=[tarea.pk])
         crear = reverse('tarea-actividad-crear', args=[tarea.pk])
 
-        self.assertRedirects(self.client.get(lista), f'/api-auth/login/?next={lista}')
+        self.assertRedirects(self.client.get(lista), f'/login/?next={lista}')
         client = Client(enforce_csrf_checks=True)
-        client.force_login(get_user_model().objects.create_user('revisor_actividades'))
+        usuario = get_user_model().objects.create_user('revisor_actividades')
+        usuario.user_permissions.set(Permission.objects.filter(content_type__app_label='sistema_control'))
+        client.force_login(usuario)
         self.assertContains(client.get(reverse('tarea-detalle', args=[tarea.pk])), lista)
         self.assertNotContains(client.get(lista), 'Avance ajeno a la tarea')
         self.assertContains(client.get(reverse('actividad-lista')), 'Avance ajeno a la tarea')

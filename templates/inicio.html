@@ -32,7 +32,7 @@
         <h1>{{ nombre_proyecto }}</h1>
         <p class="intro">{{ descripcion }}</p>
         <div class="actions">
-            <a class="button" href="{% url 'proyecto-lista' %}">Gestionar proyectos</a>
+            {% if not request.user.is_authenticated or perms.sistema_control.view_proyecto %}<a class="button" href="{% url 'proyecto-lista' %}">Gestionar proyectos</a>{% endif %}
             <a class="button secondary" href="/api/">Explorar la API</a>
             {% if not request.user.is_authenticated %}
                 <a class="button secondary" href="{% url 'login' %}?next={% url 'proyecto-lista' %}">Iniciar sesión</a>

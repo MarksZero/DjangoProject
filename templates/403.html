@@ -1,0 +1,8 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Acceso denegado{% endblock %}
+{% block contenido %}
+<p class="eyebrow">Error 403</p>
+<h1>Acceso denegado</h1>
+<p>No tienes los permisos necesarios para acceder a este recurso o realizar esta operación.</p>
+<div class="actions"><a class="button" href="{% url 'inicio' %}">Volver al inicio</a></div>
+{% endblock %}

@@ -11,8 +11,8 @@
     <dt>Fecha límite</dt><dd>{{ object.fecha_limite|date:"d/m/Y"|default:"Sin fecha límite" }}</dd>
 </dl>
 <div class="actions">
-    <a class="button secondary" href="{% url 'tarea-actividades' object.pk %}">Ver actividades</a>
-    <a class="button" href="{% url 'tarea-editar' object.pk %}">Editar tarea</a>
-    <a class="button secondary" href="{% url 'tarea-eliminar' object.pk %}">Eliminar tarea</a>
+    {% if perms.sistema_control.view_actividad %}<a class="button secondary" href="{% url 'tarea-actividades' object.pk %}">Ver actividades</a>{% endif %}
+    {% if perms.sistema_control.change_tarea %}<a class="button" href="{% url 'tarea-editar' object.pk %}">Editar tarea</a>{% endif %}
+    {% if perms.sistema_control.delete_tarea %}<a class="button secondary" href="{% url 'tarea-eliminar' object.pk %}">Eliminar tarea</a>{% endif %}
 </div>
 {% endblock %}

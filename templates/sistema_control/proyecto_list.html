@@ -2,7 +2,7 @@
 {% block titulo %}Proyectos{% endblock %}
 {% block contenido %}
 <h1>Proyectos</h1>
-<p><a class="button" href="{% url 'proyecto-crear' %}">Crear proyecto</a></p>
+{% if perms.sistema_control.add_proyecto %}<p><a class="button" href="{% url 'proyecto-crear' %}">Crear proyecto</a></p>{% endif %}
 {% if object_list %}
 <ul class="project-list">
     {% for proyecto in object_list %}

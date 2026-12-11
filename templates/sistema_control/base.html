@@ -31,9 +31,9 @@
         <div class="shell">
             <a class="brand" href="{% url 'inicio' %}">Control de tareas</a>
             <nav aria-label="Navegación principal">
-                <a href="{% url 'proyecto-lista' %}">Proyectos</a>
-                <a href="{% url 'tarea-lista' %}">Tareas</a>
-                <a href="{% url 'actividad-lista' %}">Actividades</a>
+                {% if perms.sistema_control.view_proyecto %}<a href="{% url 'proyecto-lista' %}">Proyectos</a>{% endif %}
+                {% if perms.sistema_control.view_tarea %}<a href="{% url 'tarea-lista' %}">Tareas</a>{% endif %}
+                {% if perms.sistema_control.view_actividad %}<a href="{% url 'actividad-lista' %}">Actividades</a>{% endif %}
                 <span class="session-nav">
                     {% if request.user.is_authenticated %}
                         <span>{{ request.user.username }}</span>
