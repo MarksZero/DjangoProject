@@ -1,3 +1,3 @@
--- MySQL 8.0+; credenciales sincronizadas con el archivo .env.
--- Ejecutar antes de 03_permisos.sql.
-CREATE USER 'control_tareas_app'@'localhost' IDENTIFIED BY 'eX3aV5CD8cQgkl1nvvXB5wzGKAyjwVShc2QQuo7LGeQ';
+-- MySQL 8.4 LTS; ejecutar como administrador una sola vez.
+-- Guardar la contrasena generada y copiarla a DB_PASSWORD del .env local.
+CREATE USER 'control_tareas_app'@'localhost' IDENTIFIED BY RANDOM PASSWORD;
