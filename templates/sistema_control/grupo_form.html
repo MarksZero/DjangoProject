@@ -1,0 +1,29 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<p>Selecciona los permisos y usuarios que pertenecerán al grupo.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>{{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}</div>
+    <fieldset>
+        <legend>Permisos</legend>
+        {{ form.permissions.errors }}
+        {{ form.permissions }}
+    </fieldset>
+    <fieldset>
+        <legend>Usuarios</legend>
+        {{ form.usuarios.errors }}
+        {{ form.usuarios }}
+    </fieldset>
+    <div class="actions">
+        <button class="button" type="submit">Guardar grupo</button>
+        {% if perms.auth.view_group %}
+        <a class="button secondary" href="{% url 'grupo-lista' %}">Cancelar</a>
+        {% else %}
+        <a class="button secondary" href="{% url 'inicio' %}">Cancelar</a>
+        {% endif %}
+    </div>
+</form>
+{% endblock %}

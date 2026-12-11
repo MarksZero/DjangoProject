@@ -1,6 +1,6 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from . import views, web_views
+from . import group_views, views, web_views
 
 router = DefaultRouter()
 router.register('proyectos', views.ProyectoViewSet)
@@ -28,6 +28,11 @@ urlpatterns = [
     path('actividades/<int:pk>/eliminar/', web_views.ActividadDeleteView.as_view(), name='actividad-eliminar'),
     path('tareas/<int:tarea_pk>/actividades/', web_views.ActividadListView.as_view(), name='tarea-actividades'),
     path('tareas/<int:tarea_pk>/actividades/nueva/', web_views.ActividadCreateView.as_view(), name='tarea-actividad-crear'),
+    path('grupos/', group_views.GrupoListView.as_view(), name='grupo-lista'),
+    path('grupos/nuevo/', group_views.GrupoCreateView.as_view(), name='grupo-crear'),
+    path('grupos/<int:pk>/', group_views.GrupoDetailView.as_view(), name='grupo-detalle'),
+    path('grupos/<int:pk>/editar/', group_views.GrupoUpdateView.as_view(), name='grupo-editar'),
+    path('grupos/<int:pk>/eliminar/', group_views.GrupoDeleteView.as_view(), name='grupo-eliminar'),
     path('api/', include(router.urls)),
     path('api-auth/', include('rest_framework.urls')),
 ]

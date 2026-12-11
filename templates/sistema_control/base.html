@@ -34,6 +34,7 @@
                 {% if perms.sistema_control.view_proyecto %}<a href="{% url 'proyecto-lista' %}">Proyectos</a>{% endif %}
                 {% if perms.sistema_control.view_tarea %}<a href="{% url 'tarea-lista' %}">Tareas</a>{% endif %}
                 {% if perms.sistema_control.view_actividad %}<a href="{% url 'actividad-lista' %}">Actividades</a>{% endif %}
+                {% if perms.auth.view_group %}<a href="{% url 'grupo-lista' %}">Grupos</a>{% endif %}
                 <span class="session-nav">
                     {% if request.user.is_authenticated %}
                         <span>{{ request.user.username }}</span>

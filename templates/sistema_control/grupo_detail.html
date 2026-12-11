@@ -1,0 +1,30 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}{{ object.name }}{% endblock %}
+{% block contenido %}
+<h1>{{ object.name }}</h1>
+<h2>Permisos asignados</h2>
+<ul class="project-list">
+    {% for permiso in object.permissions.all %}
+    <li>{{ permiso.content_type.app_label }}.{{ permiso.codename }}</li>
+    {% empty %}
+    <li>Sin permisos asignados.</li>
+    {% endfor %}
+</ul>
+<h2>Usuarios</h2>
+<ul class="project-list">
+    {% for usuario in object.user_set.all %}
+    <li>{{ usuario.username }}</li>
+    {% empty %}
+    <li>Sin usuarios asignados.</li>
+    {% endfor %}
+</ul>
+<div class="actions">
+    {% if gestionable and perms.auth.change_group %}
+    <a class="button" href="{% url 'grupo-editar' object.pk %}">Editar grupo</a>
+    {% endif %}
+    {% if gestionable and perms.auth.delete_group %}
+    <a class="button secondary" href="{% url 'grupo-eliminar' object.pk %}">Eliminar grupo</a>
+    {% endif %}
+    <a class="button secondary" href="{% url 'grupo-lista' %}">Volver a grupos</a>
+</div>
+{% endblock %}

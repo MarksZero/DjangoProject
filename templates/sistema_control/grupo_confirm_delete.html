@@ -1,0 +1,17 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Eliminar grupo{% endblock %}
+{% block contenido %}
+<h1>Eliminar grupo</h1>
+<p>Se eliminará el grupo <strong>{{ object.name }}</strong> y sus asignaciones de permisos. Las cuentas de usuario se conservarán.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button class="button danger" type="submit">Confirmar eliminación</button>
+        {% if perms.auth.view_group %}
+        <a class="button secondary" href="{% url 'grupo-detalle' object.pk %}">Cancelar</a>
+        {% else %}
+        <a class="button secondary" href="{% url 'inicio' %}">Cancelar</a>
+        {% endif %}
+    </div>
+</form>
+{% endblock %}

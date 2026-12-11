@@ -1,0 +1,16 @@
+{% extends "sistema_control/base.html" %}
+{% block titulo %}Grupos{% endblock %}
+{% block contenido %}
+<h1>Grupos y permisos</h1>
+{% if perms.auth.add_group %}
+<p><a class="button" href="{% url 'grupo-crear' %}">Crear grupo</a></p>
+{% endif %}
+<ul class="project-list">
+    {% for grupo in object_list %}
+    <li><a href="{% url 'grupo-detalle' grupo.pk %}">{{ grupo.name }}</a></li>
+    {% empty %}
+    <li>Todavía no hay grupos.</li>
+    {% endfor %}
+</ul>
+{% include "sistema_control/paginacion.html" %}
+{% endblock %}

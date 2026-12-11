@@ -1,4 +1,9 @@
 from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
+from django.db import transaction
+
+from .group_permissions import permisos_asignables, usuarios_asignables
 
 from .models import Actividad, Proyecto, Tarea
 
@@ -49,3 +54,38 @@ class ActividadForm(forms.ModelForm):
                 'class': 'control', 'rows': 4, 'placeholder': 'Describe el avance de la tarea',
             }),
         }
+
+
+class FormularioGrupo(forms.ModelForm):
+    permissions = forms.ModelMultipleChoiceField(
+        label='Permisos',
+        queryset=Permission.objects.none(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+    usuarios = forms.ModelMultipleChoiceField(
+        label='Usuarios',
+        queryset=get_user_model().objects.none(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    class Meta:
+        model = Group
+        fields = ['name', 'permissions']
+        labels = {'name': 'Nombre del grupo'}
+        widgets = {'name': forms.TextInput(attrs={'class': 'control'})}
+
+    def __init__(self, *args, usuario, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['permissions'].queryset = permisos_asignables(usuario)
+        self.fields['usuarios'].queryset = usuarios_asignables(usuario)
+        if self.instance.pk:
+            self.fields['usuarios'].initial = self.instance.user_set.all()
+
+    @transaction.atomic
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+        if commit:
+            grupo.user_set.set(self.cleaned_data['usuarios'])
+        return grupo
