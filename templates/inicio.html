@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ nombre_proyecto }}</title>
-    <style>{% include "sistema_control.css" %}</style>
+    <style>{% include "sistema_control.css" %}
+        .session-form { display: inline; }
+        .session-form button { font: inherit; }
+    </style>
 </head>
 <body>
     <header class="topbar">
@@ -13,6 +16,14 @@
             <nav aria-label="Navegación principal">
                 <a href="/api/">API</a>
                 <a href="/admin/">Administración</a>
+                {% if request.user.is_authenticated %}
+                    <form class="session-form" action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="button secondary" type="submit">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Iniciar sesión</a>
+                {% endif %}
             </nav>
         </div>
     </header>
@@ -23,8 +34,8 @@
         <div class="actions">
             <a class="button" href="{% url 'proyecto-lista' %}">Gestionar proyectos</a>
             <a class="button secondary" href="/api/">Explorar la API</a>
-            {% if not user.is_authenticated %}
-                <a class="button secondary" href="{% url 'rest_framework:login' %}?next={% url 'proyecto-lista' %}">Iniciar sesión</a>
+            {% if not request.user.is_authenticated %}
+                <a class="button secondary" href="{% url 'login' %}?next={% url 'proyecto-lista' %}">Iniciar sesión</a>
             {% endif %}
         </div>
         <section aria-labelledby="funcionalidades">
@@ -37,7 +48,7 @@
                 <li><span class="number">0{{ forloop.counter }}</span><span class="feature-title">{{ funcionalidad }}</span></li>
                 {% endfor %}
             </ul>
-            <p class="note">La API permite consultar, crear, editar y eliminar registros.{% if not user.is_authenticated %} Inicia sesión para acceder a los datos.{% endif %}</p>
+            <p class="note">La API permite consultar, crear, editar y eliminar registros.{% if not request.user.is_authenticated %} Inicia sesión para acceder a los datos.{% endif %}</p>
         </section>
     </main>
     <footer><div class="shell">Sistema de Control de Tareas · Proyecto Backend</div></footer>

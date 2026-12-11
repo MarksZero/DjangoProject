@@ -21,13 +21,31 @@
         .project-list { padding: 0; list-style: none; border-top: 1px solid var(--line); }
         .project-list li { padding: .8rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
         .pagination { margin-top: 1rem; }
+        .session-nav { display: inline-flex; align-items: center; gap: .65rem; }
+        .session-nav form { display: inline; margin: 0; }
+        .session-nav button { background: none; border: 0; color: inherit; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
     </style>
 </head>
 <body>
     <header class="topbar">
         <div class="shell">
             <a class="brand" href="{% url 'inicio' %}">Control de tareas</a>
-            <nav aria-label="Navegación principal"><a href="{% url 'proyecto-lista' %}">Proyectos</a> <a href="{% url 'tarea-lista' %}">Tareas</a> <a href="{% url 'actividad-lista' %}">Actividades</a></nav>
+            <nav aria-label="Navegación principal">
+                <a href="{% url 'proyecto-lista' %}">Proyectos</a>
+                <a href="{% url 'tarea-lista' %}">Tareas</a>
+                <a href="{% url 'actividad-lista' %}">Actividades</a>
+                <span class="session-nav">
+                    {% if request.user.is_authenticated %}
+                        <span>{{ request.user.username }}</span>
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit">Cerrar sesión</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}">Iniciar sesión</a>
+                    {% endif %}
+                </span>
+            </nav>
         </div>
     </header>
     <main class="shell gestion">{% block contenido %}{% endblock %}</main>

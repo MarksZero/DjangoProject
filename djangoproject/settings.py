@@ -104,6 +104,7 @@ REST_FRAMEWORK = {
 
 # Authentication and sessions
 
+LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 

@@ -9,7 +9,7 @@ from .models import Actividad, Proyecto, Tarea
 
 class ProyectoWebMixin(LoginRequiredMixin):
     model = Proyecto
-    login_url = 'rest_framework:login'
+    login_url = 'login'
 
 
 class ProyectoListView(ProyectoWebMixin, ListView):
@@ -42,7 +42,7 @@ class ProyectoDeleteView(ProyectoWebMixin, DeleteView):
 
 class TareaWebMixin(LoginRequiredMixin):
     model = Tarea
-    login_url = 'rest_framework:login'
+    login_url = 'login'
 
 
 class TareaListView(TareaWebMixin, ListView):
@@ -101,7 +101,7 @@ class TareaDeleteView(TareaWebMixin, DeleteView):
 
 class ActividadWebMixin(LoginRequiredMixin):
     model = Actividad
-    login_url = 'rest_framework:login'
+    login_url = 'login'
 
 
 class ActividadListView(ActividadWebMixin, ListView):
